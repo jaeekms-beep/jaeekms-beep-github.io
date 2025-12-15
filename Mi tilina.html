@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi chiquis 💕</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "Arial", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 750px;
+    }
+
+    .floating-element {
+      position: fixed;
+      pointer-events: none;
+      font-size: 2.8rem;
+      animation: float 8s ease-in-out infinite;
+      opacity: 0.8;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-40px) rotate(8deg); }
+      50% { transform: translateY(0px) rotate(0deg); }
+      75% { transform: translateY(-25px) rotate(-8deg); }
+    }
+
+    .cat-1 { top: 8%; left: 5%; animation-delay: 0s; }
+    .cat-2 { top: 25%; right: 7%; animation-delay: 1.5s; }
+    .cat-3 { top: 55%; left: 8%; animation-delay: 3s; }
+    .cat-4 { top: 75%; right: 6%; animation-delay: 2s; }
+    .heart-1 { top: 35%; right: 12%; animation-delay: 0.8s; }
+    .heart-2 { top: 60%; left: 15%; animation-delay: 2.5s; }
+    .flower-1 { top: 20%; left: 40%; animation-delay: 1.2s; }
+    .flower-2 { top: 70%; right: 25%; animation-delay: 1.8s; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 35px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25), 0 0 40px rgba(255, 105, 180, 0.4);
+      padding: 55px 45px;
+      position: relative;
+      z-index: 10;
+      animation: slideUp 0.8s ease-out;
+      border: 2px solid rgba(255, 105, 180, 0.2);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 2.6rem;
+      background: linear-gradient(135deg, #ff69b4, #ff1493, #c2185b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+      font-weight: 750;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .header-image {
+      width: 140px;
+      height: 140px;
+      margin: 25px auto;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .section {
+      margin-bottom: 28px;
+      padding: 26px;
+      background: linear-gradient(135deg, rgba(255, 182, 193, 0.15) 0%, rgba(255, 192, 203, 0.1) 100%);
+      border-radius: 22px;
+      border-left: 6px solid #ff69b4;
+      border-top: 2px solid rgba(255, 105, 180, 0.3);
+      opacity: 0;
+      animation: fadeInUp 0.7s ease-out forwards;
+      transition: all 0.3s ease;
+    }
+
+    .section:hover {
+      transform: translateX(5px);
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+    }
+
+    .section:nth-child(3) { animation-delay: 0.2s; }
+    .section:nth-child(4) { animation-delay: 0.4s; }
+    .section:nth-child(5) { animation-delay: 0.6s; }
+    .section:nth-child(6) { animation-delay: 0.8s; }
+    .section:nth-child(7) { animation-delay: 1s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.45rem;
+      color: #ff69b4;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .section-icon {
+      font-size: 2.2rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .section-text {
+      color: #555;
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .poem {
+      background: linear-gradient(135deg, rgba(255, 182, 193, 0.25) 0%, rgba(255, 192, 203, 0.2) 100%);
+      border-radius: 22px;
+      padding: 35px;
+      border: 2px solid #ff69b4;
+      margin: 30px 0;
+      font-style: italic;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+    }
+
+    .poem-text {
+      color: #5d4037;
+      line-height: 2;
+      font-size: 1.08rem;
+      margin-bottom: 15px;
+    }
+
+    .poem-author {
+      color: #ff69b4;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 18px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 16px 36px;
+      border: none;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex: 1;
+      min-width: 160px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn:active {
+      transform: translateY(-2px);
+    }
+
+    .btn-continue {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+    }
+
+    .btn-back {
+      background: linear-gradient(135deg, #999, #666);
+      color: white;
+      flex: 0.9;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+      flex: 1.8;
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #333;
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+      flex: 1;
+    }
+
+    .hidden-message {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hidden-message.show {
+      max-height: 800px;
+      opacity: 1;
+    }
+
+    .message-content {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      padding: 35px;
+      border-radius: 25px;
+      margin-top: 30px;
+      text-align: center;
+      border: 3px solid #ff1493;
+      box-shadow: 0 15px 50px rgba(255, 105, 180, 0.4);
+      color: white;
+    }
+
+    .message-content h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      font-weight: 750;
+    }
+
+    .message-content p {
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .celebration {
+      display: none;
+      text-align: center;
+      margin-top: 35px;
+      font-size: 4rem;
+      animation: bounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      letter-spacing: 8px;
+    }
+
+    .celebration.show {
+      display: block;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 30px 0;
+      color: #ff69b4;
+      font-size: 1.4rem;
+      letter-spacing: 4px;
+    }
+
+    .progress {
+      text-align: center;
+      color: #999;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #ddd;
+      border-radius: 10px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff69b4, #ff1493);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 35px 24px;
+      }
+
+      .header h1 {
+        font-size: 2.1rem;
+      }
+
+      .section {
+        padding: 18px;
+      }
+
+      .btn {
+        min-width: 130px;
+        padding: 13px 24px;
+        font-size: 0.95rem;
+      }
+
+      .floating-element {
+        font-size: 2rem;
+      }
+
+      .header-image {
+        width: 110px;
+        height: 110px;
+        font-size: 3.5rem;
+      }
+
+      .poem {
+        padding: 25px;
+      }
+
+      .poem-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-element cat-1">🐱</div>
+  <div class="floating-element cat-2">😸</div>
+  <div class="floating-element cat-3">🐾</div>
+  <div class="floating-element cat-4">😻</div>
+  <div class="floating-element heart-1">💕</div>
+  <div class="floating-element heart-2">💗</div>
+  <div class="floating-element flower-1">🌹</div>
+  <div class="floating-element flower-2">🌸</div>
+
+  <div class="container">
+    <!-- PÁGINA 1: INTRO -->
+    <div class="card page active" id="page1">
+      <div class="progress">
+        Página wan de for
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <div class="header">
+        <div class="header-image">💕</div>
+        <h1>Te quiero decir algo chiquis...</h1>
+        <p>De tu feo tilin yair</p>
+      </div>
+
+      <div class="divider">✨ 💕 ✨</div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="section-icon">😸</span>
+          <span>Ola hermosa...</span>
+        </div>
+        <div class="section-text">
+          Realmente yo no tenia en la mente la idea de conocer a alguien pero contigo cuando te conocí, cuando escuche esa voz tan linda tan dulce tan hermosa que tienes,me enamoré, 
+          la vez que nos desvelamos y fingias dormir jakjaka, todo fue tan gradual, sin presiónes, fue todo aca naturalon. Cada conversación contigo me hacia querer 
+          hablar más contigo, cada platica que teniamos y las llamadas que llegamos a tener y me encariñe tanto de ti. 🐱
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="section-icon">💕</span>
+          <span>Lo que siento por ti (comoladeucojeje)</span>
+        </div>
+        <div class="section-text">
+          Me gustas. De verdad, me gustas mucho. Y no es solo un "me gustas fisicamente" o algo asi, es algo más profundo que eso. Es la forma en que hablas, 
+          cómo piensas, cómo haces que mi día sea mejor sin que ni siquiera te des cuenta. Me haces sentir bien incluso cuando me siento mal, y eso es algo que 
+          nunca cambiaria.         Eres mi persona favorita. 💗
+
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="section-icon">🐱</span>
+          <span>Las cositas que aamoo</span>
+        </div>
+        <div class="section-text">
+          Me encanta TODO lo que haces. Espero tus mensajes como un fokin craazy, me tienes vuelto pendejo. Pienso en ti cuando no estamos hablando, y cada vez que hablamos, que estamos en llamada, desearia estar contigo. Tus bromitas, tu forma de ser, incluso cuando te preocupas por mí...todo es especial para mí. 🎀
+        </div>
+      </div>
+
+      <div class="divider">✨ 💕 ✨</div>
+
+      <div class="button-group">
+        <button class="btn btn-continue" id="continueBtn1">Continuar ➜</button>
+      </div>
+    </div>
+
+    <!-- PÁGINA 2: continuacion bby -->
+    <div class="card page" id="page2">
+      <div class="progress">
+        Página twu de for
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 50%"></div>
+        </div>
+      </div>
+
+      <div class="header">
+        <div class="header-image">🌟</div>
+        <h1>Espera culona, hay más jeje...</h1>
+        <p>Kiero que se sepas TODOO 💌</p>
+      </div>
+
+      <div class="divider">✨ 💕 ✨</div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="section-icon">🌙</span>
+          <span>Mis días desde que te conocí amoooor</span>
+        </div>
+        <div class="section-text">
+          Bueno te diré, mis días antes de conocerte estaban bien culeros, bien apagados, sin brillo, muy diferente a mis dias actuales contigo.Veo ya todo muy diferente, sin importar donde este, hasta el mínimo detalle lo noto y me gustaría que tu lo vieras, poder apreciarlo juntos pero no pq vives lejos. Cada conversación que tenemos, cada silencio cómodo que pasamos, las llamadas, se han convertido en lo mejor del dia, y espero la noche para hablar contigo. No quisiera perder estos momentos.🌟
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="section-icon">🎀</span>
+          <span>Las cosas que admiro de ti</span>
+        </div>
+        <div class="section-text">
+          Aquí podria escribir una puta biblia de todo lo que me encanta y admiro de ti pero tengo que limitar esto un poco. Admiro como realmente pones empeño en lo nuestro, se que no empezamos de la mejor manera y tuviste tus problemas, pero como te dije en esos momentos, quiero estar contigo en cualquier problema, buen momento, mal momento, en tus dias de lagrimas, apoyarte en todo, ser esa persona en la cual puedes desahogarte y abrirte y contarme lo que quieras decirme, admiro que le echas ganas a demostrarme mas afecto del que ya me demostrabas, tu humooor me encanta, tu voz, tu risa, me haces sentir tan cómodo como nunca me he sentido con alguien, algo que nosotros nomas entendemos porque siento que lo nuestro es real y autentico, amo todo de ti, es todo lo me encanta y atrae de ti. 💕
+
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="section-icon">💫</span>
+          <span>Lo que quiero deciiiir</span>
+        </div>
+        <div class="section-text">
+          No sé qué vaya a pasar mañana, pero hay algo que sí sé: quiero que lo que pase, sea contigo. Juntos. Algo tan real, como una pareja de verdad que se apoyan en todo momento. Eres alguien especial, y quiero que lo sepas amor. Mereces saber lo importante que eres para mí.
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="section-icon">🌺</span>
+          <span>Mi promesa para ti</span>
+        </div>
+        <div class="section-text">
+          Tienes que decir que si obvio, yo tratare y trabajaré y prometo esforzarme cada día. Te prometo ser lo mas honesto, cuidar lo que ambos sentimos como lo mas valioso, y buscar hacerte sentir especial porque para mi ERES ESPECIAL, no como down, si no como persona jaja. No sé qué pasara en el futuro, pero quiero que sea junto a ti, contigo. Eres todo lo que necesito. 💕✨
+        </div>
+      </div>
+
+      <div class="divider">✨ 💕 ✨</div>
+
+      <div class="button-group">
+        <button class="btn btn-back" id="backBtn1">◀ Atrás</button>
+        <button class="btn btn-continue" id="continueBtn2">Continuar ➜</button>
+      </div>
+    </div>
+
+    <!-- PÁGINA 3: POEMA -->
+    <div class="card page" id="page3">
+      <div class="progress">
+        Página tri de for
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 75%"></div>
+        </div>
+      </div>
+
+      <div class="header">
+        <div class="header-image">🌹</div>
+        <h1>Un poema para ti para que veas si le echo ganas y que te amo mas</h1>
+        <p>Lo que realmente siento por ti mi niña hermosaa 💖</p>
+      </div>
+
+      <div class="divider">✨ 💕 ✨</div>
+
+      <div class="poem">
+        <div class="poem-text">
+          Tú eres mi único propósito,<br>
+          El ritmo de cada latido,<br>
+          La razón por la que respiro,<br>
+          El sentido de mi camino.<br>
+          <br>
+          Sin ti, las palabras se desvanecen,<br>
+          Los colores pierden su brillo,<br>
+          Pero cuando estás aquí conmigo,<br>
+          Todo cobra vida, todo es sencillo.<br>
+          <br>
+          Eres la canción que canta mi alma,<br>
+          El verso que faltaba en mi historia,<br>
+          Mi razón de ser, mi calma,<br>
+          Mi presente, mi gloria.<br>
+          <br>
+          No hay un antes en lo que importa,<br>
+          Solo tú, siempre tú, nada más,<br>
+          Eres la puerta que me transporta<br>
+          A un lugar donde quiero estar.<br>
+          <br>
+          Mi corazón late a tu nombre,<br>
+          Mis ojos solo ven tu luz,<br>
+          Eres todo lo que soy, todo lo que nombro,<br>
+          Mi amor, mi vida, mi cruz.<br>
+        </div>
+        <div class="poem-author">— Para ti, siempre</div>
+      </div>
+
+      <div class="divider">✨ 💕 ✨</div>
+
+      <div class="button-group">
+        <button class="btn btn-back" id="backBtn2">◀ Atrás</button>
+        <button class="btn btn-continue" id="continueBtn3">Continuar ➜</button>
+      </div>
+    </div>
+
+    <!-- PÁGINA 4: fainal kuestion -->
+    <div class="card page" id="page4">
+      <div class="progress">
+        Página for de for - La Pregunta
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div class="header">
+        <div class="header-image">💗</div>
+        <h1>Eres lo mejor del mundo mi niñaaa 😻</h1>
+        <p>Aca la pregunta más importante 💌</p>
+      </div>
+
+      <div class="divider">✨ 💕 ✨</div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="section-icon">💫</span>
+          <span>¿Puedo ser tu novio?</span>
+        </div>
+        <div class="section-text">
+          Despues de saber todo lo mucho que me gustas, lo que siento por ti, sobre lo importarte que eres para mi, sobre mi promesa de estar contigo ahora y siempre.
+          Ahora necesito saber:¿quieres compartir tu vida conmigo? ¿Quieres y puedo ser tu novio, ¿quieres ser mi persona y mi acompañante de vida?
+        </div>
+      </div>
+
+      <div class="divider">✨ 💕 ✨</div>
+
+      <div class="button-group">
+        <button class="btn btn-back" id="backBtn3">◀ Atrás</button>
+        <button class="btn btn-yes" id="yesFinalBtn">SÍIIIIIIIIIIIIII, te amo pitudo❤️</button>
+        <button class="btn btn-no" id="noBtn">No, vete ala verga pinche puñeton</button>
+      </div>
+
+      <div class="hidden-message" id="hiddenMessageFinal">
+        <div class="message-content">
+          <h2>¡Eres lo mejor del mundo mi niñaaa! 😻💕</h2>
+          <p>
+            Yo sabía que dirias que sí. No tenias otra opcion igual, bueno, esperaba que lo hicieras igual,
+            y ahora esta confirmadisimo. Eres totalmente increíble. Cuando nos veamos en persona, prometo darte
+            besos y no soltarte aunque probablemente este como pendejo apreciandote, viendo tus lindos ojos
+            esos ojos que me aman con todo y defectos y apesar de estar culero.
+          </p>
+          <p>
+            TE AMO AMOR. SII, yo se que te lo digo muchote, pero podria volverlo a decirte una y mil millones de
+            veces masss. 🐱💕🎀
+          </p>
+          <p>
+            Ambos vamos hacer que esto sea increibleeee, tu y yo contra el fokin world. 😻✨
+          </p>
+          <p>
+            Gracias por existir y por dejarme ser parte de tu vida. Te amo mi niñaaa. 💕
+          </p>
+        </div>
+        <div class="celebration" id="celebrationFinal">🎉 😸 💕 🎀 ✨ 🌟 💫 🐱</div>
+      </div>
+
+      <div class="hidden-message" id="hiddenMessageNo">
+        <div class="message-content">
+          <h2>Okey, me voy a suicidar</h2>
+          <p>
+            me voy a colgar en la puerta de tu casa
+          </p>
+          <p>
+            moriré mañana
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const continueBtn1 = document.getElementById('continueBtn1');
+    const continueBtn2 = document.getElementById('continueBtn2');
+    const continueBtn3 = document.getElementById('continueBtn3');
+    const backBtn1 = document.getElementById('backBtn1');
+    const backBtn2 = document.getElementById('backBtn2');
+    const backBtn3 = document.getElementById('backBtn3');
+    const yesFinalBtn = document.getElementById('yesFinalBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    const pages = document.querySelectorAll('.page');
+    const hiddenMessageFinal = document.getElementById('hiddenMessageFinal');
+    const hiddenMessageNo = document.getElementById('hiddenMessageNo');
+    const celebrationFinal = document.getElementById('celebrationFinal');
+
+    function showPage(pageNum) {
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById(`page${pageNum}`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    continueBtn1.addEventListener('click', () => showPage(2));
+    continueBtn2.addEventListener('click', () => showPage(3));
+    continueBtn3.addEventListener('click', () => showPage(4));
+
+    backBtn1.addEventListener('click', () => showPage(1));
+    backBtn2.addEventListener('click', () => showPage(2));
+    backBtn3.addEventListener('click', () => showPage(1));
+
+    yesFinalBtn.addEventListener('click', () => {
+      hiddenMessageFinal.classList.add('show');
+      celebrationFinal.classList.add('show');
+      yesFinalBtn.textContent = '¡TE AMO! 💕';
+      yesFinalBtn.disabled = true;
+      noBtn.disabled = true;
+      noBtn.style.opacity = '0.5';
+    });
+
+    noBtn.addEventListener('click', () => {
+      hiddenMessageNo.classList.add('show');
+      noBtn.textContent = 'ff papá';
+      noBtn.disabled = true;
+      yesFinalBtn.style.opacity = '0.6';
+    });
+  </script>
+</body>
+</html>
